@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Maths Exhibition 2026-27</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:Arial;background:#f0f4ff;color:#17245c}
+header{background:linear-gradient(120deg,#17145c,#6546d9,#12bcd0);color:white;text-align:center;padding:45px 15px}
+h1{font-size:38px}
+nav a{color:white;text-decoration:none;padding:10px;display:inline-block}
+section{background:white;margin:18px auto;padding:22px;border-radius:18px;max-width:850px;box-shadow:0 4px 15px #ccd3ee}
+h2{color:#4935b5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{background:#edf0ff;padding:18px;border-radius:14px}
+.team span{display:inline-block;background:#e4e8ff;padding:10px 15px;margin:5px;border-radius:20px}
+button{background:#5140c9;color:white;border:0;padding:12px 18px;border-radius:10px;margin:5px;cursor:pointer;font-size:16px}
+button:hover{background:#201568}
+#options button{display:block;width:100%;text-align:left;background:#e9edff;color:#17245c}
+#feedback{font-weight:bold;margin:15px}
+footer{text-align:center;padding:25px;color:#555}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🧮 Maths Exhibition</h1>
+<h2 style="color:white">Samata International School</h2>
+<h3>2026 – 2027</h3>
+<p>Think • Learn • Explore • Enjoy Mathematics!</p>
+<nav>
+<a href="#about">Home</a>
+<a href="#projects">Projects</a>
+<a href="#team">Our Team</a>
+<a href="#quiz">Maths Quiz</a>
+</nav>
+</header>
+
+<section id="about">
+<h2>🌟 Welcome!</h2>
+<p>Welcome to our Maths Exhibition! Explore the amazing world of mathematics. Discover how maths is used in our daily lives through fun projects, models and exciting challenges.</p>
+</section>
+
+<section id="projects">
+<h2>🚀 Our Maths Projects</h2>
+<div class="cards">
+<div class="card"><h3>🚗 Smart Parking</h3><p>Learn how mathematics and technology can help manage parking.</p></div>
+<div class="card"><h3>📐 Geometry World</h3><p>Explore shapes, angles, area and perimeter.</p></div>
+<div class="card"><h3>🔢 Fun with Numbers</h3><p>Discover number patterns and mathematical tricks.</p></div>
+<div class="card"><h3>🌍 Maths in Daily Life</h3><p>See how we use mathematics every day.</p></div>
+</div>
+</section>
+
+<section id="team">
+<h2>👨‍💻 Our Team</h2>
+<div class="team">
+<span>Swapnil</span><span>Anuj</span><span>Daksh</span>
+<span>Vijay</span><span>Shreyas</span><span>Bhagyam</span>
+</div>
+</section>
+
+<section id="quiz">
+<h2>🎯 Maths Challenge Quiz</h2>
+<p>Answer all 10 questions and check your score!</p>
+<h3 id="number">Question 1 / 10</h3>
+<h3 id="question"></h3>
+<div id="options"></div>
+<p id="feedback"></p>
+<button id="next" onclick="nextQuestion()" style="display:none">Next Question ➜</button>
+<h2 id="score"></h2>
+<button id="again" onclick="restart()" style="display:none">Play Again 🔄</button>
+</section>
+
+<footer>Made with ❤️ for Samata International School Maths Exhibition 2026–27</footer>
+
+<script>
+const questions=[
+["What is 15 × 6?",["80","85","90","95"],2],
+["What is 12 × 12?",["124","144","134","154"],1],
+["How many sides does a hexagon have?",["5","6","7","8"],1],
+["What is 25% of 200?",["25","40","50","75"],2],
+["What is the square of 9?",["18","72","81","99"],2],
+["How many degrees are in a right angle?",["45","90","180","360"],1],
+["What is 100 ÷ 4?",["20","25","30","40"],1],
+["Which is a prime number?",["9","15","17","21"],2],
+["What is the perimeter of a square of side 5 cm?",["10 cm","15 cm","20 cm","25 cm"],2],
+["What is 7 × 8?",["48","54","56","64"],2]
+];
+
+let current=0,points=0,answered=false;
+
+function showQuestion(){
+answered=false;
+document.getElementById("number").innerText="Question "+(current+1)+" / 10";
+document.getElementById("question").innerText=questions[current][0];
+document.getElementById("options").innerHTML="";
+document.getElementById("feedback").innerText="";
+document.getElementById("next").style.display="none";
+
+questions[current][1].forEach((option,i)=>{
+let btn=document.createElement("button");
+btn.innerText=String.fromCharCode(65+i)+". "+option;
+btn.onclick=()=>checkAnswer(i);
+document.getElementById("options").appendChild(btn);
+});
+}
+
+function checkAnswer(i){
+if(answered)return;
+answered=true;
+let correct=questions[current][2];
+if(i===correct){
+points++;
+document.getElementById("feedback").innerText="✅ Correct! Excellent!";
+}else{
+document.getElementById("feedback").innerText="❌ Correct answer: "+questions[current][1][correct];
+}
+document.querySelectorAll("#options button").forEach(b=>b.disabled=true);
+document.getElementById("next").style.display="inline-block";
+}
+
+function nextQuestion(){
+current++;
+if(current<questions.length){
+showQuestion();
+}else{
+document.getElementById("number").innerText="Quiz Completed!";
+document.getElementById("question").innerText="Well done!";
+document.getElementById("options").innerHTML="";
+document.getElementById("feedback").innerText="";
+document.getElementById("next").style.display="none";
+document.getElementById("score").innerText="🏆 Your Score: "+points+" / 10";
+document.getElementById("again").style.display="inline-block";
+}
+}
+
+function restart(){
+current=0;points=0;
+document.getElementById("score").innerText="";
+document.getElementById("again").style.display="none";
+showQuestion();
+}
+showQuestion();
+</script>
+</body>
+</html>
